@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lynn Tang Xin Yee — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,500&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#FDF8E2;font-family:'Source Sans 3','Lucida Sans Unicode','Lucida Grande',sans-serif;color:#504E76;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes floatDot{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+
+.fade-up{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(18px,4vw,52px);
+  background:rgba(253,248,226,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(80,78,118,.10);
+}
+.nav-logo{display:flex;align-items:baseline;gap:8px}
+.nav-logo-serif{font-family:'Playfair Display',serif;font-weight:800;font-size:20px;color:#504E76;letter-spacing:.5px}
+.nav-logo-script{font-family:'Pinyon Script',cursive;font-size:20px;color:#F1642E}
+.nav-links{display:flex;align-items:center;gap:clamp(16px,3vw,34px);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.nav-links a{color:#504E76;transition:color .2s}
+.nav-links a:hover{color:#F1642E}
+.nav-cta{color:#fff!important;background:#F1642E;padding:8px 16px;border-radius:999px;letter-spacing:.14em;transition:background .2s!important}
+.nav-cta:hover{background:#504E76!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:#504E76;border-radius:2px;transition:.3s}
+.mobile-menu{
+  display:none;position:fixed;top:64px;left:0;right:0;
+  background:rgba(253,248,226,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:20px clamp(18px,4vw,52px) 24px;
+  border-bottom:1px solid rgba(80,78,118,.1);
+  flex-direction:column;gap:16px;z-index:59;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:#504E76;font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:4px 0}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+
+/* ===== HERO ===== */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  background:#FDF8E2;overflow:hidden;
+  --in:clamp(16px,3.2vw,44px);--t:6px;--cl:56px;
+}
+.hero-bar{position:absolute;background:#FCDD9D}
+.hero-bar.top{top:var(--in);left:calc(var(--in) + var(--cl));right:calc(var(--in) + var(--cl));height:var(--t)}
+.hero-bar.bottom{bottom:var(--in);left:calc(var(--in) + var(--cl));right:calc(var(--in) + var(--cl));height:var(--t)}
+.hero-side{position:absolute;background:#C4C3E3}
+.hero-side.left{left:var(--in);top:calc(var(--in) + var(--cl));bottom:calc(var(--in) + var(--cl));width:var(--t)}
+.hero-side.right{right:var(--in);top:calc(var(--in) + var(--cl));bottom:calc(var(--in) + var(--cl));width:var(--t)}
+.lc{position:absolute;background:#F1642E}
+.hero-center{position:relative;z-index:2;text-align:center;padding:0 24px}
+.hero-script{font-family:'Pinyon Script',cursive;font-size:clamp(34px,7vw,76px);color:#F1642E;line-height:.8;margin-bottom:6px}
+.hero-title{font-family:'Playfair Display',serif;font-weight:800;color:#F1642E;letter-spacing:clamp(.03em,.8vw,.1em);font-size:clamp(42px,11vw,122px);margin:0;line-height:.92;text-indent:clamp(.03em,.8vw,.1em)}
+.hero-sub{margin:18px auto 0;max-width:520px;font-size:clamp(13px,1.5vw,16px);letter-spacing:.16em;text-transform:uppercase;color:#504E76;font-weight:600}
+.hero-scroll{display:inline-flex;flex-direction:column;align-items:center;gap:6px;margin-top:clamp(28px,5vh,56px);color:#504E76;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.hero-scroll .arrow{font-size:18px;animation:floatDot 1s ease-in-out infinite alternate}
+
+/* ===== ABOUT ===== */
+#about{
+  position:relative;
+  padding:clamp(56px,8vw,104px) clamp(18px,4vw,52px);
+  background:linear-gradient(160deg,#FDF8E2 0%,#FDF8E2 38%,#C4C3E3 100%);
+}
+.about-grid{
+  max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:clamp(24px,3vw,40px);align-items:start;
+}
+.about-left{
+  background:#C4C3E3;border-radius:26px;
+  padding:clamp(24px,3vw,34px);
+  box-shadow:0 18px 40px -24px rgba(80,78,118,.55);
+}
+.about-hi{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:#504E76}
+.about-name{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(46px,6vw,68px);line-height:.95;color:#504E76;margin:2px 0 12px}
+.about-tagline{margin:0 0 22px;font-size:15px;line-height:1.5;color:#504E76}
+.about-tagline strong{color:#F1642E;font-weight:600}
+.portrait{
+  position:relative;border-radius:18px;overflow:hidden;
+  aspect-ratio:3/4;
+  background:repeating-linear-gradient(90deg,#cbb8d6 0 7px,#d8cadf 7px 14px);
+  border:1px solid rgba(80,78,118,.25);
+}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.portrait-swash{position:absolute;left:14px;top:10px;font-family:'Pinyon Script',cursive;font-size:42px;color:#F1642E;line-height:.8;text-shadow:0 1px 2px rgba(253,248,226,.6);pointer-events:none}
+.portrait-dots{position:absolute;right:14px;bottom:14px;display:flex;gap:7px}
+.portrait-dots span{width:10px;height:10px;border-radius:50%;background:#F1642E;display:block}
+
+.about-mid{display:flex;flex-direction:column;gap:26px}
+.section-h2{font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#F1642E;font-size:clamp(22px,2.6vw,30px);margin:0 0 12px}
+.about-body{margin:0;font-size:15px;line-height:1.62;color:#504E76}
+.edu-card{background:#C4C3E3;border-radius:22px;padding:22px 24px;box-shadow:0 14px 34px -24px rgba(80,78,118,.55)}
+.edu-card h3{font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#504E76;font-size:18px;margin:0 0 14px}
+.edu-list{display:flex;flex-direction:column;gap:14px}
+.edu-year{font-size:12px;letter-spacing:.1em;color:#F1642E;font-weight:600}
+.edu-degree{font-weight:600;color:#504E76}
+.edu-school{font-size:13px;color:#504E76;opacity:.8}
+.edu-divider{height:1px;background:rgba(80,78,118,.22)}
+.tools-h{font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:#F1642E;font-size:18px;margin:0 0 12px}
+.tools-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.tool-tag{font-size:12.5px;font-weight:600;color:#504E76;background:#FCDD9D;border-radius:999px;padding:6px 13px}
+
+.about-right{display:flex;flex-direction:column;gap:20px}
+.exp-item{display:flex;gap:14px}
+.exp-n{font-family:'Playfair Display',serif;font-weight:800;font-size:30px;color:#F1642E;line-height:1;flex:none;width:38px}
+.exp-role{font-weight:600;color:#504E76;font-size:15px;line-height:1.3}
+.exp-title{font-size:13px;color:#A3B565;font-weight:600;margin:1px 0 6px}
+.exp-desc{margin:0;font-size:13.5px;line-height:1.55;color:#504E76;opacity:.9}
+
+/* ===== WORK ===== */
+#work{padding:clamp(60px,8vw,108px) clamp(18px,4vw,52px);background:#FDF8E2}
+.work-hd{text-align:center;margin-bottom:clamp(36px,5vw,60px)}
+.work-script{font-family:'Pinyon Script',cursive;font-size:clamp(46px,8vw,84px);color:#F1642E;line-height:.8}
+.work-title{font-family:'Playfair Display',serif;font-weight:800;text-transform:uppercase;letter-spacing:.2em;color:#504E76;font-size:clamp(22px,3vw,34px);margin:6px 0 0;text-indent:.2em}
+.work-sub{margin:14px auto 0;max-width:440px;font-size:14px;color:#504E76;opacity:.8}
+.work-grid{
+  max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:clamp(20px,2.4vw,30px);
+}
+.card{
+  cursor:pointer;background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 14px 36px -26px rgba(80,78,118,.6);
+  border:1px solid rgba(80,78,118,.08);
+  display:flex;flex-direction:column;
+  transition:box-shadow .25s,transform .25s;
+}
+.card:hover,.card:focus{box-shadow:0 22px 46px -22px rgba(241,100,46,.5);transform:translateY(-4px);outline:none}
+.card:focus-visible{outline:2px solid #F1642E;outline-offset:2px}
+.card-thumb{
+  position:relative;aspect-ratio:4/3;
+  background:repeating-linear-gradient(135deg,#ECE7F1 0 11px,#FDF8E2 11px 22px);
+  border-bottom:1px solid rgba(80,78,118,.1);overflow:hidden;
+}
+.card-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-num{
+  position:absolute;top:12px;left:12px;
+  font-family:'Playfair Display',serif;font-weight:800;font-size:14px;
+  color:#fff;background:#F1642E;width:34px;height:34px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+}
+.card-year{
+  position:absolute;top:14px;right:12px;
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:600;color:#504E76;background:#FCDD9D;
+  padding:4px 9px;border-radius:999px;
+}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A3B565;font-weight:600}
+.card-h3{font-family:'Playfair Display',serif;font-weight:700;font-size:21px;color:#504E76;margin:0;line-height:1.12}
+.card-role{font-size:13px;color:#504E76;opacity:.75;flex:1}
+.card-cta{margin-top:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#F1642E}
+
+/* ===== CONTACT ===== */
+#contact{
+  position:relative;padding:clamp(64px,9vw,120px) clamp(18px,4vw,52px);
+  background:#504E76;color:#FDF8E2;text-align:center;overflow:hidden;
+}
+.c-dots{position:absolute;display:flex;gap:9px}
+.c-dots.tl{top:30px;left:34px}
+.c-dots.br{bottom:30px;right:34px}
+.c-dots span{width:11px;height:11px;border-radius:50%;display:block}
+.contact-script{font-family:'Pinyon Script',cursive;font-size:clamp(48px,9vw,104px);color:#F1642E;line-height:.85}
+.contact-sub{margin:18px auto 30px;max-width:440px;font-size:15px;color:rgba(253,248,226,.82)}
+.contact-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn-email{
+  background:#F1642E;color:#fff;font-weight:600;letter-spacing:.04em;
+  padding:13px 26px;border-radius:999px;font-size:15px;
+  transition:background .2s,color .2s;
+}
+.btn-email:hover{background:#FCDD9D;color:#504E76}
+.btn-wa{
+  border:1.5px solid rgba(253,248,226,.5);color:#FDF8E2;font-weight:600;
+  letter-spacing:.04em;padding:13px 26px;border-radius:999px;font-size:15px;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .2s,color .2s;
+}
+.btn-wa:hover{border-color:#FCDD9D;color:#FCDD9D}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#3f3d61;color:rgba(253,248,226,.7);
+  padding:26px clamp(18px,4vw,52px);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  justify-content:space-between;font-size:13px;
+}
+.f-name{font-family:'Playfair Display',serif;font-weight:700;color:#FDF8E2}
+
+/* ===== MODAL ===== */
+#modal-overlay{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(63,61,97,.62);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  overflow-y:auto;padding:clamp(14px,4vw,48px) clamp(12px,4vw,40px);
+  display:none;
+}
+#modal-overlay.open{display:block}
+#modal-inner{
+  max-width:920px;margin:0 auto;
+  background:#FDF8E2;border-radius:24px;overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.5);
+}
+.modal-hero{
+  position:relative;aspect-ratio:21/9;
+  background:repeating-linear-gradient(135deg,#ECE7F1 0 14px,#FDF8E2 14px 28px);
+  overflow:hidden;
+}
+.modal-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;
+  background:#F1642E;color:#fff;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close:hover{background:#504E76}
+.modal-num{
+  position:absolute;left:18px;bottom:16px;
+  font-family:'Pinyon Script',cursive;font-size:30px;color:#F1642E;
+  background:rgba(253,248,226,.7);padding:0 12px;border-radius:8px;
+}
+.modal-body{padding:clamp(24px,4vw,46px)}
+.modal-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.tag-cat{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#fff;background:#A3B565;padding:5px 12px;border-radius:999px}
+.tag-year{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#504E76;background:#FCDD9D;padding:5px 12px;border-radius:999px}
+.modal-title{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(28px,4.5vw,46px);color:#F1642E;margin:0 0 4px;line-height:1.05}
+.modal-tagline{font-family:'Pinyon Script',cursive;font-size:30px;color:#504E76;margin-bottom:22px}
+.modal-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;padding:18px 22px;background:#C4C3E3;border-radius:16px;margin-bottom:26px;
+}
+.meta-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#504E76;opacity:.7;font-weight:600;margin-bottom:3px}
+.meta-val{font-weight:600;color:#504E76}
+.modal-sec{margin-bottom:24px}
+.modal-sec-h{font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:#504E76;font-size:15px;margin:0 0 8px}
+.modal-sec p{margin:0;font-size:15.5px;line-height:1.6;color:#504E76}
+.approach-list{display:flex;flex-direction:column;gap:10px}
+.approach-item{display:flex;gap:11px;align-items:flex-start}
+.approach-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#F1642E;margin-top:7px}
+.approach-item p{margin:0;font-size:15px;line-height:1.55;color:#504E76}
+.gallery-cols{column-count:2;column-gap:12px}
+.gallery-tile{
+  cursor:pointer;break-inside:avoid;margin-bottom:12px;
+  border-radius:14px;overflow:hidden;
+  border:1px solid rgba(80,78,118,.14);
+  transition:border-color .2s;display:block;
+}
+.gallery-tile:hover,.gallery-tile:focus{border-color:#F1642E;outline:none}
+.gallery-tile img{display:block;width:100%;height:auto}
+.outcome-box{background:#504E76;color:#FDF8E2;border-radius:16px;padding:20px 24px}
+.outcome-box h4{font-family:'Playfair Display',serif;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:#FCDD9D;font-size:14px;margin:0 0 6px}
+.outcome-box p{margin:0;font-size:15.5px;line-height:1.55}
+
+/* ===== LIGHTBOX ===== */
+#lightbox-overlay{
+  position:fixed;inset:0;z-index:90;
+  background:rgba(63,61,97,.85);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:32px;cursor:zoom-out;
+}
+#lightbox-overlay.open{display:flex}
+#lightbox-img{
+  max-width:min(92vw,900px);max-height:88vh;
+  width:auto;height:auto;
+  border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .gallery-cols{column-count:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-serif">Lynn Tang</span>
+    <span class="nav-logo-script">xin yee</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu" role="navigation">
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ============ HERO  (Page 1 reproduction) ============ -->
+<header id="hero">
+  <!-- orange–beige border frame -->
+  <div class="hero-bar top"></div>
+  <div class="hero-bar bottom"></div>
+  <div class="hero-side left"></div>
+  <div class="hero-side right"></div>
+  <!-- orange L-corners: top-left -->
+  <div class="lc" style="top:var(--in);left:var(--in);width:var(--cl);height:var(--t)"></div>
+  <div class="lc" style="top:var(--in);left:var(--in);width:var(--t);height:var(--cl)"></div>
+  <!-- top-right -->
+  <div class="lc" style="top:var(--in);right:var(--in);width:var(--cl);height:var(--t)"></div>
+  <div class="lc" style="top:var(--in);right:var(--in);width:var(--t);height:var(--cl)"></div>
+  <!-- bottom-left -->
+  <div class="lc" style="bottom:var(--in);left:var(--in);width:var(--cl);height:var(--t)"></div>
+  <div class="lc" style="bottom:var(--in);left:var(--in);width:var(--t);height:var(--cl)"></div>
+  <!-- bottom-right -->
+  <div class="lc" style="bottom:var(--in);right:var(--in);width:var(--cl);height:var(--t)"></div>
+  <div class="lc" style="bottom:var(--in);right:var(--in);width:var(--t);height:var(--cl)"></div>
+
+  <div class="hero-center">
+    <div class="hero-script">Lynn Tang Xin Yee</div>
+    <h1 class="hero-title">PORTFOLIO</h1>
+    <p class="hero-sub">Creative &amp; Graphic Designer · based in Cyberjaya</p>
+    <a href="#about" class="hero-scroll">
+      <span>Scroll</span>
+      <span class="arrow">↓</span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ ABOUT / CV  (Page 2 reproduction) ============ -->
+<section id="about">
+  <div class="about-grid">
+
+    <!-- LEFT: intro + portrait -->
+    <div class="about-left">
+      <div class="about-hi">Hi, I'm</div>
+      <div class="about-name">LYNN</div>
+      <p class="about-tagline">Creative &amp; Graphic designer based in <strong>CYBERJAYA</strong></p>
+      <div class="portrait">
+        <img src="./assets/portrait.png" alt="Lynn Tang in an orange outfit holding a drink">
+        <div class="portrait-swash">Lynn</div>
+        <div class="portrait-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE: about + education + tools -->
+    <div class="about-mid">
+      <div class="fade-up">
+        <h2 class="section-h2">About Me</h2>
+        <p class="about-body">Final-year Bachelor of Multimedia Advertising Design student at Multimedia University (MMU), Cyberjaya. With over three years of freelance experience and a background in industry internship, specialising in graphic design, brand identity, and integrated advertising campaigns. Skilled in conceptualising and executing creative work across print, digital, and social media. Proficient in Adobe Illustrator, After Effects, and AI-assisted design tools.</p>
+      </div>
+
+      <div class="edu-card">
+        <h3>Education</h3>
+        <div class="edu-list">
+          <div>
+            <div class="edu-year">2025 – PRESENT</div>
+            <div class="edu-degree">Bachelor of Multimedia Advertising Design</div>
+            <div class="edu-school">MMU, Cyberjaya</div>
+          </div>
+          <div class="edu-divider"></div>
+          <div>
+            <div class="edu-year">2023 – 2025</div>
+            <div class="edu-degree">Diploma in Creative Multimedia Design</div>
+            <div class="edu-school">MMU, Cyberjaya</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="tools-h">Tools</h3>
+        <div class="tools-wrap" id="tools-wrap"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: experience -->
+    <div class="about-right">
+      <h2 class="section-h2">Experience</h2>
+      <div id="exp-list"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SELECTED WORK ============ -->
+<section id="work">
+  <div class="work-hd">
+    <div class="work-script">Selected</div>
+    <h2 class="work-title">Work</h2>
+    <p class="work-sub">Ten projects across campaigns, branding, packaging &amp; events. Click any project for the full case study.</p>
+  </div>
+  <div class="work-grid" id="work-grid"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="c-dots tl">
+    <span style="background:#F1642E"></span>
+    <span style="background:#FCDD9D"></span>
+    <span style="background:#A3B565"></span>
+  </div>
+  <div class="c-dots br">
+    <span style="background:#A3B565"></span>
+    <span style="background:#FCDD9D"></span>
+    <span style="background:#F1642E"></span>
+  </div>
+  <div class="contact-script">Let's work together</div>
+  <p class="contact-sub">Open to freelance projects, internships &amp; creative collaborations.</p>
+  <div class="contact-btns">
+    <a href="mailto:lynntang4202@gmail.com" class="btn-email">lynntang4202@gmail.com</a>
+    <a href="https://wa.me/60187614202" target="_blank" rel="noopener" class="btn-wa">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+        <path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 018.413 3.488 11.824 11.824 0 013.48 8.413c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.748-.875zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+      </svg>
+      018-761 4202
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <span class="f-name">Lynn Tang Xin Yee</span>
+  <span>Creative &amp; Graphic Designer · Cyberjaya, Malaysia</span>
+  <span>© 2026 · Portfolio</span>
+</footer>
+
+<!-- ============ CASE STUDY MODAL ============ -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title-el">
+  <div id="modal-inner" onclick="event.stopPropagation()">
+    <div class="modal-hero" id="modal-hero-wrap">
+      <button class="modal-close" id="modal-close" aria-label="Close case study">×</button>
+      <div class="modal-num" id="modal-num-el"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tags" id="modal-tags-el"></div>
+      <h2 class="modal-title" id="modal-title-el"></h2>
+      <div class="modal-tagline" id="modal-tagline-el"></div>
+      <div class="modal-meta" id="modal-meta-el"></div>
+      <div class="modal-sec">
+        <h4 class="modal-sec-h">Overview</h4>
+        <p id="modal-overview-el"></p>
+      </div>
+      <div class="modal-sec">
+        <h4 class="modal-sec-h">Approach</h4>
+        <div class="approach-list" id="modal-approach-el"></div>
+      </div>
+      <div class="modal-sec">
+        <h4 class="modal-sec-h">Deliverables</h4>
+        <p id="modal-deliverables-el" style="font-size:14.5px;line-height:1.6"></p>
+      </div>
+      <div class="modal-sec">
+        <h4 class="modal-sec-h">Gallery</h4>
+        <div class="gallery-cols" id="modal-gallery-el"></div>
+      </div>
+      <div class="outcome-box">
+        <h4>Outcome</h4>
+        <p id="modal-outcome-el"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div id="lightbox-overlay">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+// ===== STATIC CONTENT =====
+const TOOLS = [
+  "Adobe Illustrator","Adobe XD","After Effects","Figma",
+  "Canva","CapCut","TouchDesigner","Procreate"
+];
+
+const EXPERIENCE = [
+  {
+    n:"1",role:"Director, Programme Division",
+    title:"Creatives Expo “Fleeting Light”",
+    desc:"Led planning and execution of a public-facing creatives expo at KL Gateway Mall, coordinating with mall management and sponsors across multiple departments."
+  },
+  {
+    n:"2",role:"Director, Multimedia Division",
+    title:"Stage Show",
+    desc:"Directed multimedia design for a 600+ pax event; designed merchandise apparel with a sell-out run of 200 units."
+  },
+  {
+    n:"3",role:"Assistant Director, Multimedia Division",
+    title:"Escape & CNY Culture Series “Serpent”",
+    desc:"Managed visual production across two concurrent events spanning multiple segments, including artist poster design, while fulfilling internship responsibilities."
+  }
+];
+
+const PROJECTS = [
+  {
+    title:"WANTED FIFI",category:"Integrated Advertising Campaign",year:"2026",
+    client:"unifi",role:"Concept & Visual Design",
+    tagline:"find the hidden treasure",
+    overview:"Reframes the overlooked national sport Sepak Takraw as a “hidden treasure,” driving engagement to the rebranded unifi Arena (formerly Axiata Arena).",
+    approach:[
+      "Gamified “treasure hunt” narrative built around a playful “WANTED” wordmark.",
+      "Braille elements built into the system for inclusive, barrier-free design.",
+      "A youthful, collectible visual world aimed squarely at Gen Z."
+    ],
+    deliverables:"Wordmark lockup, brand colour system, social cards, mascot / IP, physical game cards, Braille graphics.",
+    outcome:"Turns a brand launch into an inclusive, interactive campaign aimed at Gen Z.",
+    card:"./assets/wantedfifi-card.jpg",
+    hero:"./assets/wantedfifi-hero.jpg",
+    gallery:[
+      {src:"./assets/wantedfifi-gallery-1.jpg",alt:"WANTED wordmark lockup"},
+      {src:"./assets/wantedfifi-gallery-2.jpg",alt:"Brand colour system"},
+      {src:"./assets/wantedfifi-gallery-3.jpg",alt:"Social card UI"},
+      {src:"./assets/wantedfifi-gallery-4.jpg",alt:"Braille game cards"}
+    ]
+  },
+  {
+    title:"Balik Asal — Pixel",category:"Creative Concept (Pitch)",year:"2026",
+    client:"unifi (alternative big idea)",role:"Master Design & Microsite Design",
+    tagline:"you used to know…",
+    overview:"A nostalgia-driven concept under the hook “You used to know — when did you forget?”",
+    approach:[
+      "Retro Y2K pixel-art world built from classic gaming visuals.",
+      "An interactive microsite turns the nostalgia into a playable experience.",
+      "Pixel key visual & wordmark anchor a full set of digital assets."
+    ],
+    deliverables:"Pixel key visual & wordmark, microsite UI / UX, digital assets.",
+    outcome:"Shows how a Y2K gaming narrative becomes an engaging digital experience for younger audiences.",
+    card:"./assets/balikasal-pixel-card.jpg",
+    hero:"./assets/balikasal-pixel-hero.jpg",
+    gallery:[
+      {src:"./assets/balikasal-pixel-gallery-1.jpg",alt:"Pixel key visual"},
+      {src:"./assets/balikasal-pixel-gallery-2.jpg",alt:"Pixel wordmark"},
+      {src:"./assets/balikasal-pixel-gallery-3.jpg",alt:"Microsite UI"},
+      {src:"./assets/balikasal-pixel-gallery-4.jpg",alt:"Y2K digital assets"}
+    ]
+  },
+  {
+    title:"Balik Asal — Pattern",category:"Creative Concept (Pitch)",year:"2026",
+    client:"unifi (alternative big idea)",role:"Master Design & Visual System",
+    tagline:"rooted in culture",
+    overview:"A second style route tracing Sepak Takraw’s cultural roots through landmarks and motifs.",
+    approach:[
+      "Combines landmarks (Dataran Merdeka, Masjid Jamek, TM Museum), the unifi Arena, Braille codes and the takraw ball into one emblem.",
+      "The emblem is built into a repeating pattern system for large-format OOH.",
+      "A cohesive, scalable identity from a single mark to city-scale billboards."
+    ],
+    deliverables:"Cultural emblem / logo, pattern sheets, billboard / OOH mockups.",
+    outcome:"Turns fragmented cultural references into a cohesive, scalable pattern system.",
+    card:"./assets/balikasal-pattern-card.jpg",
+    hero:"./assets/balikasal-pattern-hero.jpg",
+    gallery:[
+      {src:"./assets/balikasal-pattern-gallery-1.jpg",alt:"Cultural emblem"},
+      {src:"./assets/balikasal-pattern-gallery-2.jpg",alt:"Pattern sheet"},
+      {src:"./assets/balikasal-pattern-gallery-3.jpg",alt:"Billboard mockup"},
+      {src:"./assets/balikasal-pattern-gallery-4.jpg",alt:"OOH application"}
+    ]
+  },
+  {
+    title:"ASNB Campaign",category:"Integrated Advertising Campaign",year:"2026",
+    client:"ASNB (Amanah Saham Nasional Berhad)",role:"Campaign Idea, Social Media & OGA Design",
+    tagline:"let it cook",
+    overview:"Makes investing approachable for young adults — saving with ASNB framed as an effortless daily habit.",
+    approach:[
+      "Built on the Gen Z phrase “Let it cook,” using a cooking metaphor for passive wealth growth.",
+      "A youthful social-media system of posters, posts and Reels.",
+      "Reframes a legacy financial brand into relatable lifestyle content."
+    ],
+    deliverables:"Big-idea deck, thematic posters, social post system, Reels styling templates.",
+    outcome:"Reframes a legacy financial brand into relatable lifestyle content.",
+    card:"./assets/asnb-card.jpg",
+    hero:"./assets/asnb-hero.jpg",
+    gallery:[
+      {src:"./assets/asnb-gallery-1.jpg",alt:"“Let it cook” key art"},
+      {src:"./assets/asnb-gallery-2.jpg",alt:"Poster A / B"},
+      {src:"./assets/asnb-gallery-3.jpg",alt:"Reels template"},
+      {src:"./assets/asnb-gallery-4.jpg",alt:"OGA overview"}
+    ]
+  },
+  {
+    title:"Tanjung Jejek",category:"Art Direction / Product",year:"2025",
+    client:"Diploma Final Year Project · Penang cultural tourism",role:"Art Director & Product Designer",
+    tagline:"a premium Penang story",
+    overview:"Reimagines Penang tourism as a premium, contemporary product story.",
+    approach:[
+      "A concept watch built from Penang heritage motifs.",
+      "Warm editorial flat-lay art direction across the visual system.",
+      "A cinematic film capturing Penang’s cultural depth."
+    ],
+    deliverables:"Visual design system, concept watch, cinematic video, editorial photography.",
+    outcome:"Elevates cultural tourism into a luxury lifestyle campaign.",
+    card:"./assets/tanjung-card.jpg",
+    hero:"./assets/tanjung-hero.jpg",
+    gallery:[
+      {src:"./assets/tanjung-gallery-1.jpg",alt:"Overall visual system"},
+      {src:"./assets/tanjung-gallery-2.jpg",alt:"Concept watch"},
+      {src:"./assets/tanjung-gallery-3.jpg",alt:"Editorial flat-lay"},
+      {src:"./assets/tanjung-gallery-4.jpg",alt:"Cinematic film cover"}
+    ]
+  },
+  {
+    title:"Naelofar",category:"Packaging Design",year:"2026",
+    client:"Naelofar (conceptual premium rebranding)",role:"Packaging & Merchandise Designer",
+    tagline:"quiet luxury",
+    overview:"Elevates a modest-fashion brand toward a quiet-luxury tier.",
+    approach:[
+      "Minimal cream palette with restrained floral detail.",
+      "Premium box, labels and wrapping for a refined unboxing.",
+      "Matching merchandise extends the elevated identity."
+    ],
+    deliverables:"Packaging box, labels, wrapping tissue, merchandise.",
+    outcome:"Shows how restraint and minimal layout lift a local brand into the luxury segment.",
+    card:"./assets/naelofar-card.jpg",
+    hero:"./assets/naelofar-hero.jpg",
+    gallery:[
+      {src:"./assets/naelofar-gallery-1.jpg",alt:"Packaging box & labels"},
+      {src:"./assets/naelofar-gallery-2.jpg",alt:"Wrapping & merchandise"}
+    ]
+  },
+  {
+    title:"MIMOMO",category:"Branding / Social",year:"2026",
+    client:"MIMOMO (homemade pet food start-up)",role:"Co-founder & Brand Designer",
+    tagline:"real food, real love",
+    overview:"A warm, trustworthy identity for human-grade, additive-free pet food.",
+    approach:[
+      "Mascot inspired by real pets gives the brand instant warmth.",
+      "Clean, transparent visual language mirrors the pure ingredients.",
+      "Educational social templates and delivery graphics build trust."
+    ],
+    deliverables:"Logo, mascot, social template kit, packaging / delivery graphics.",
+    outcome:"A heartwarming, commercially sharp brand communicating ingredient transparency.",
+    card:"./assets/mimomo-card.jpg",
+    hero:"./assets/mimomo-hero.jpg",
+    gallery:[
+      {src:"./assets/mimomo-gallery-1.jpg",alt:"Logo & mascot"},
+      {src:"./assets/mimomo-gallery-2.jpg",alt:"“Why fresh food” social"},
+      {src:"./assets/mimomo-gallery-3.jpg",alt:"Facebook post"},
+      {src:"./assets/mimomo-gallery-4.jpg",alt:"Delivery graphics"}
+    ]
+  },
+  {
+    title:"Soffucate",category:"Event / Stage Visual",year:"2024",
+    client:"Large-scale stage show · 600+ attendees",role:"Director, Multimedia Division",
+    tagline:"restriction & release",
+    overview:"An immersive visual identity for the show “Soffucate,” themed around restriction and release.",
+    approach:[
+      "Led a two-person design team end to end.",
+      "Deep-red palette with bold high-contrast type.",
+      "Theatrical motifs carried from logo to digital e-booklet and microfiber merch apparel."
+    ],
+    deliverables:"Stage key visual, typographic identity, flyers, digital e-booklet, merchandise apparel.",
+    outcome:"Merchandise sold out (200/200 units); a unified visual experience for 600+ attendees.",
+    card:"./assets/soffucate-card.jpg",
+    hero:"./assets/soffucate-hero.jpg",
+    gallery:[
+      {src:"./assets/soffucate-gallery-1.png",alt:"Stage key visual"},
+      {src:"./assets/soffucate-gallery-2.png",alt:"Show flyer"},
+      {src:"./assets/soffucate-gallery-3.png",alt:"Detail 01"},
+      {src:"./assets/soffucate-gallery-4.png",alt:"Merch apparel"}
+    ]
+  },
+  {
+    title:"Serpent",category:"Event Branding",year:"2025",
+    client:"Year-of-the-Snake culture series & night market",role:"Assistant Director, Multimedia Division",
+    tagline:"neo-festive",
+    overview:"Modernizes Chinese New Year festive aesthetics for a youth-focused cultural series.",
+    approach:[
+      "A modern Neo-Chinese direction throughout.",
+      "Serpent motifs rendered in sleek, fluid forms.",
+      "Visuals for artist posters, market branding and social templates."
+    ],
+    deliverables:"Event identity, Serpent Sale posters, artist feature cards, social templates.",
+    outcome:"Balances heritage with street culture for a modern festive identity.",
+    card:"./assets/serpent-card.jpg",
+    hero:"./assets/serpent-hero.jpg",
+    gallery:[
+      {src:"./assets/serpent-gallery-1.png",alt:"Serpent Sale poster"},
+      {src:"./assets/serpent-gallery-2.jpg",alt:"Artist feature card"},
+      {src:"./assets/serpent-gallery-3.jpg",alt:"Post template"},
+      {src:"./assets/serpent-gallery-4.png",alt:"Market branding"},
+      {src:"./assets/serpent-gallery-5.jpg",alt:"Sponsor & event visual"}
+    ]
+  },
+  {
+    title:"Abyss",category:"Event / Promotional",year:"2024",
+    client:"Immersive horror escape room (diploma internship)",role:"Assistant Director, Multimedia Division",
+    tagline:"into the dark",
+    overview:"A high-tension promotional campaign and physical asset set for the escape room “Abyss.”",
+    approach:[
+      "Ultra-high-contrast, moody visuals for immediate tension.",
+      "Carried into physical pieces from tickets to buntings.",
+      "A seamless offline-to-online presence driving bookings."
+    ],
+    deliverables:"Key-visual flyers, banners, buntings, ticket design, merchandise posts, bonus-mechanism graphics.",
+    outcome:"A seamless offline-to-online presence driving ticket bookings and merchandise interest.",
+    card:"./assets/abyss-card.jpg",
+    hero:"./assets/abyss-hero.jpg",
+    gallery:[
+      {src:"./assets/abyss-gallery-1.png",alt:"Key-visual flyer"},
+      {src:"./assets/abyss-gallery-2.png",alt:"Banner & bunting"},
+      {src:"./assets/abyss-gallery-3.png",alt:"Nametag design"},
+      {src:"./assets/abyss-gallery-4.jpg",alt:"Ticket design"},
+      {src:"./assets/abyss-gallery-5.jpg",alt:"Bonus mechanism"}
+    ]
+  }
+];
+
+// ===== RENDER TOOLS =====
+const toolsWrap = document.getElementById('tools-wrap');
+TOOLS.forEach(t => {
+  const s = document.createElement('span');
+  s.className = 'tool-tag';
+  s.textContent = t;
+  toolsWrap.appendChild(s);
+});
+
+// ===== RENDER EXPERIENCE =====
+const expList = document.getElementById('exp-list');
+expList.innerHTML = EXPERIENCE.map(x => `
+  <div class="exp-item fade-up" style="margin-bottom:20px">
+    <div class="exp-n">${x.n}</div>
+    <div>
+      <div class="exp-role">${x.role}</div>
+      <div class="exp-title">${x.title}</div>
+      <p class="exp-desc">${x.desc}</p>
+    </div>
+  </div>
+`).join('');
+
+// ===== RENDER PROJECT CARDS =====
+const workGrid = document.getElementById('work-grid');
+workGrid.innerHTML = PROJECTS.map((p, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  return `
+    <div class="card fade-up" role="button" tabindex="0"
+         data-index="${i}"
+         aria-label="View case study: ${p.title}">
+      <div class="card-thumb">
+        <img src="${p.card}" alt="${p.title} project thumbnail" loading="lazy">
+        <div class="card-num">${num}</div>
+        <div class="card-year">${p.year}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${p.category}</div>
+        <h3 class="card-h3">${p.title}</h3>
+        <div class="card-role">${p.role}</div>
+        <div class="card-cta">View case study &rarr;</div>
+      </div>
+    </div>
+  `;
+}).join('');
+
+// ===== MODAL =====
+let activeCard = null;
+
+function openModal(index) {
+  const p = PROJECTS[index];
+  const num = String(index + 1).padStart(2, '0');
+
+  // hero
+  const heroWrap = document.getElementById('modal-hero-wrap');
+  let heroImg = heroWrap.querySelector('img');
+  if (!heroImg) {
+    heroImg = document.createElement('img');
+    heroImg.alt = p.title + ' hero';
+    heroWrap.insertBefore(heroImg, heroWrap.firstChild);
+  }
+  heroImg.src = p.hero;
+  heroImg.alt = p.title + ' hero image';
+
+  document.getElementById('modal-num-el').textContent = 'No. ' + num;
+  document.getElementById('modal-tags-el').innerHTML =
+    `<span class="tag-cat">${p.category}</span><span class="tag-year">${p.year}</span>`;
+  document.getElementById('modal-title-el').textContent = p.title;
+  document.getElementById('modal-tagline-el').textContent = p.tagline;
+  document.getElementById('modal-meta-el').innerHTML = `
+    <div><div class="meta-label">Client / Context</div><div class="meta-val">${p.client}</div></div>
+    <div><div class="meta-label">Role</div><div class="meta-val">${p.role}</div></div>
+  `;
+  document.getElementById('modal-overview-el').textContent = p.overview;
+  document.getElementById('modal-approach-el').innerHTML = p.approach.map(a =>
+    `<div class="approach-item"><span class="approach-dot"></span><p>${a}</p></div>`
+  ).join('');
+  document.getElementById('modal-deliverables-el').textContent = p.deliverables;
+  document.getElementById('modal-gallery-el').innerHTML = p.gallery.map(g =>
+    `<div class="gallery-tile" role="button" tabindex="0" data-src="${g.src}" data-alt="${g.alt}" aria-label="View image: ${g.alt}">
+       <img src="${g.src}" alt="${g.alt}" loading="lazy">
+     </div>`
+  ).join('');
+  document.getElementById('modal-outcome-el').textContent = p.outcome;
+
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+
+  // gallery lightbox handlers
+  overlay.querySelectorAll('.gallery-tile').forEach(tile => {
+    tile.addEventListener('click', e => {
+      e.stopPropagation();
+      openLightbox(tile.dataset.src, tile.dataset.alt);
+    });
+    tile.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(tile.dataset.src, tile.dataset.alt);
+      }
+    });
+  });
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  closeLightbox();
+}
+
+document.getElementById('modal-overlay').addEventListener('click', closeModal);
+document.getElementById('modal-close').addEventListener('click', closeModal);
+
+// ===== LIGHTBOX =====
+function openLightbox(src, alt) {
+  const img = document.getElementById('lightbox-img');
+  img.src = src;
+  img.alt = alt;
+  document.getElementById('lightbox-overlay').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox-overlay').classList.remove('open');
+}
+
+document.getElementById('lightbox-overlay').addEventListener('click', closeLightbox);
+
+// ===== CARD CLICK HANDLERS =====
+workGrid.addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (card) openModal(parseInt(card.dataset.index, 10));
+});
+workGrid.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    const card = e.target.closest('.card');
+    if (card) { e.preventDefault(); openModal(parseInt(card.dataset.index, 10)); }
+  }
+});
+
+// ===== KEYBOARD CLOSE =====
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('lightbox-overlay').classList.contains('open')) {
+      closeLightbox();
+    } else {
+      closeModal();
+    }
+  }
+});
+
+// ===== NAV MOBILE =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', String(open));
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  });
+});
+
+// ===== SCROLL FADE-IN =====
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('visible');
+      observer.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Re-observe cards after they're rendered
+new MutationObserver(() => {
+  workGrid.querySelectorAll('.fade-up:not(.observed)').forEach(el => {
+    el.classList.add('observed');
+    observer.observe(el);
+  });
+}).observe(workGrid, { childList: true, subtree: true });
+</script>
+</body>
+</html>
